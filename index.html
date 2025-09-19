@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>O Consultation - Doctors & Clients</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      color: #007BFF;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #0056b3;
+    }
+    h1, h2, h3, h4 {
+      margin: 0 0 0.5em;
+      font-weight: 600;
+      color: #111;
+    }
+    p {
+      margin: 0 0 1em;
+      color: #555;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: 4px;
+      border: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    input[type="email"] {
+      padding: 0.75em 1em;
+      border: 1px solid #999;
+      border-radius: 4px 0 0 4px;
+      width: 100%;
+      font-size: 1em;
+      outline-offset: 2px;
+      outline-color: #007BFF;
+      transition: border-color 0.3s ease;
+    }
+    input[type="email"]:focus {
+      border-color: #007BFF;
+    }
+    /* Header & Hero */
+    header {
+      padding: 1em 3em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #eee;
+    }
+    header .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #007BFF;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    header nav a {
+      margin-left: 2em;
+      font-weight: 600;
+      color: #333;
+    }
+    header nav a:hover {
+      color: #007BFF;
+    }
+    header .btn-contact {
+      background: #007BFF;
+      padding: 0.5em 1.25em;
+      color: white;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      transition: background 0.3s ease;
+    }
+    header .btn-contact:hover {
+      background: #0056b3;
+    }
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3em 6em 4em 6em;
+      background: #f0f7ff;
+      gap: 3em;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      max-width: 500px;
+    }
+    .hero-text small {
+      font-weight: 600;
+      color: #007BFF;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 0.5em;
+    }
+    .hero-text h1 {
+      font-weight: 900;
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 0.5em;
+    }
+    .hero-text h1 .blue {
+      color: #007BFF;
+    }
+    .hero-text p {
+      font-size: 1rem;
+      margin-bottom: 1.5em;
+      color: #444;
+    }
+    .hero-text .btn-primary {
+      background: #007BFF;
+      color: white;
+      padding: 0.75em 2em;
+      border-radius: 30px;
+      border: none;
+      margin-right: 1em;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    .hero-text .btn-primary:hover {
+      background: #0056b3;
+    }
+    .hero-text .btn-secondary {
+      background: transparent;
+      color: #007BFF;
+      padding: 0.75em 2em;
+      border-radius: 30px;
+      border: 2px solid #007BFF;
+      font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .hero-text .btn-secondary:hover {
+      background-color: #007BFF;
+      color: white;
+    }
+    .hero-image {
+      max-width: 500px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 10px;
+      max-width: 480px;
+      height: auto;
+      box-shadow: 0 12px 25px -8px rgba(0,0,0,0.1);
+    }
+    /* Stats Section */
+    .stats-section {
+      background: #fafafa;
+      padding: 3em 6em;
+      text-align: center;
+      color: #222;
+    }
+    .stats-section h2 {
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 0.25em;
+    }
+    .stats-section p {
+      color: #666;
+      font-size: 1rem;
+      margin-bottom: 2.5em;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .stats-numbers {
+      display: flex;
+      justify-content: center;
+      gap: 3em;
+      flex-wrap: wrap;
+    }
+    .stat {
+      flex: 1 1 120px;
+      color: #007BFF;
+    }
+    .stat strong {
+      font-size: 2.25rem;
+      display: block;
+      margin-bottom: 0.25em;
+    }
+    .stat span {
+      color: #444;
+      font-weight: 600;
+    }
+    /* About Us Section */
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3em;
+      padding: 4em 6em;
+      flex-wrap: wrap;
+      color: #333;
+    }
+    .about-text {
+      max-width: 480px;
+      flex: 1 1 340px;
+    }
+    .about-text p {
+      color: #555;
+      font-size: 1.1rem;
+      margin-bottom: 1.5em;
+    }
+    .about-text a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #007BFF;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .about-text a:hover {
+      border-bottom-color: #007BFF;
+    }
+    .about-image {
+      flex: 1 1 420px;
+      max-width: 500px;
+      position: relative;
+      box-shadow: 0 12px 25px -8px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+      display: block;
+      border-radius: 12px;
+    }
+    /* How It Works */
+    .how-it-works {
+      padding: 4em 6em;
+      max-width: 1200px;
+      margin: 0 auto 3em auto;
+      color: #222;
+      text-align: center;
+    }
+    .how-it-works h2 {
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 0.5em;
+    }
+    .how-it-works p {
+      color: #666;
+      font-size: 1rem;
+      max-width: 460px;
+      margin: 0 auto 3em auto;
+    }
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      flex-wrap: wrap;
+    }
+    .step {
+      background: white;
+      border: 1px solid #eee;
+      padding: 2em 1.5em;
+      flex: 1 1 160px;
+      max-width: 220px;
+      border-radius: 12px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .step:hover {
+      box-shadow: 0 12px 25px rgba(0,123,255,0.15);
+    }
+    .step h3 {
+      font-weight: 700;
+      margin-bottom: 0.75em;
+      font-size: 1.25rem;
+      color: #007BFF;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: #777;
+    }
+    .step-number {
+      font-weight: 900;
+      font-size: 2.5rem;
+      color: #eee;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      opacity: 0.1;
+      user-select: none;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    /* Carousel Common */
+    .carousel-container {
+      max-width: 1100px;
+      margin: 0 auto 5em auto;
+      position: relative;
+      padding: 0 3em;
+    }
+    .carousel-title {
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 0.3em;
+      text-align: center;
+      color: #222;
+    }
+    .carousel-subtitle {
+      max-width: 550px;
+      margin: 0 auto 2.5em auto;
+      font-size: 1rem;
+      color: #666;
+      text-align: center;
+    }
+    .carousel-inner {
+      overflow: hidden;
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+      will-change: transform;
+      gap: 1.5em;
+      user-select: none;
+      padding-bottom: 1.5em;
+    }
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1em;
+      margin-top: 1em;
+    }
+    .carousel-nav button {
+      background-color: #eee;
+      border-radius: 50%;
+      border: none;
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .carousel-nav button.active,
+    .carousel-nav button:hover {
+      background-color: #007BFF;
+    }
+    /* Our Best Doctors Carousel */
+    .doctor-card {
+      flex: 0 0 320px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      padding: 1.8em 1.8em 2em 1.8em;
+      color: #222;
+      user-select: none;
+    }
+    .doctor-photo {
+      width: 100%;
+      height: 210px;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 1em;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .doctor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      vertical-align: middle;
+      display: block;
+    }
+    .doctor-name {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.1em;
+    }
+    .doctor-specialty {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.8em;
+      text-transform: capitalize;
+    }
+    .doctor-rating {
+      color: #f0a500;
+      font-size: 0.95rem;
+      margin-bottom: 1em;
+    }
+    .doctor-description {
+      font-size: 0.9rem;
+      color: #555;
+      flex-grow: 1;
+      margin-bottom: 1.5em;
+    }
+    .doctor-actions {
+      display: flex;
+      gap: 1em;
+    }
+    .btn-primary-small, .btn-secondary-small {
+      padding: 0.5em 1.2em;
+      font-size: 0.9rem;
+      border-radius: 28px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      flex: 1;
+      text-align: center;
+      user-select: none;
+    }
+    .btn-primary-small {
+      background: #007BFF;
+      color: white;
+    }
+    .btn-primary-small:hover {
+      background: #0056b3;
+    }
+    .btn-secondary-small {
+      background: transparent;
+      border: 2px solid #007BFF;
+      color: #007BFF;
+    }
+    .btn-secondary-small:hover {
+      background: #007BFF;
+      color: white;
+    }
+    /* What Clients Say Carousel */
+    .testimonial-card {
+      flex: 0 0 320px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+      padding: 2em 2em 2em 2em;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      user-select: none;
+    }
+    .testimonial-text {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 1.2em;
+      line-height: 1.4;
+      min-height: 85px;
+    }
+    .testimonial-author {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #007BFF;
+      margin-bottom: 0.2em;
+    }
+    .testimonial-stars {
+      color: #f0a500;
+      font-size: 0.95rem;
+    }
+    /* Subscribe Section */
+    .subscribe-section {
+      background: #007BFF;
+      color: white;
+      padding: 3.5em 3em;
+      border-radius: 12px;
+      max-width: 1100px;
+      margin: 0 auto 5em auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2em;
+      flex-wrap: wrap;
+    }
+    .subscribe-text {
+      max-width: 600px;
+      flex: 1 1 350px;
+    }
+    .subscribe-text h2 {
+      font-weight: 900;
+      font-size: 2rem;
+      margin-bottom: 0.25em;
+      line-height: 1.1;
+    }
+    .subscribe-text p {
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #d3e3ff;
+      margin-bottom: 1.5em;
+    }
+    .subscribe-form {
+      flex: 1 1 300px;
+      display: flex;
+      max-width: 380px;
+    }
+    .subscribe-form input[type="email"] {
+      border-radius: 28px 0 0 28px;
+      border: none;
+      padding: 1em 1.5em;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #007BFF;
+      background: white;
+      outline: none;
+      transition: box-shadow 0.3s ease;
+    }
+    .subscribe-form input[type="email"]:focus {
+      box-shadow: 0 0 8px 2px rgba(0, 123, 255, 0.5);
+    }
+    .subscribe-form button {
+      background: transparent;
+      border: 2px solid white;
+      border-radius: 0 28px 28px 0;
+      color: white;
+      font-weight: 600;
+      padding: 0 1.75em;
+      font-size: 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .subscribe-form button:hover {
+      background-color: white;
+      color: #007BFF;
+    }
+    /* Footer */
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 3em 6em;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      max-width: 1200px;
+      margin: 0 auto 0 auto;
+      border-top: 3px solid #007BFF;
+    }
+    footer .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3em;
+      margin-bottom: 2em;
+      color: #bbb;
+    }
+    footer .footer-col {
+      flex: 1 1 180px;
+      min-width: 180px;
+    }
+    footer .footer-col h4 {
+      margin-bottom: 1em;
+      font-weight: 700;
+      color: white;
+      font-size: 1.1rem;
+    }
+    footer .footer-col p, footer .footer-col a {
+      display: block;
+      margin-bottom: 0.5em;
+      color: #bbb;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    footer .footer-col a:hover {
+      color: #007BFF;
+    }
+    footer .footer-logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #007BFF;
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      margin-bottom: 1em;
+    }
+    footer .social-icons {
+      margin-top: 1em;
+      display: flex;
+      gap: 1.2em;
+    }
+    footer .social-icons a {
+      display: inline-block;
+      color: #bbb;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover {
+      color: #007BFF;
+    }
+    footer .copyright {
+      text-align: center;
+      border-top: 1px solid #222;
+      padding-top: 1em;
+      margin-top: 1em;
+      color: #555;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-section {
+        padding: 3em 2em 3em 2em;
+        flex-direction: column-reverse;
+        gap: 2em;
+      }
+      .hero-text {
+        max-width: 100%;
+        text-align: center;
+      }
+      .hero-image {
+        max-width: 100%;
+      }
+      .stats-section {
+        padding: 2em 2em;
+      }
+      .about-section {
+        padding: 2em 2em;
+        flex-direction: column;
+      }
+      .how-it-works {
+        padding: 2em 2em;
+      }
+      .carousel-container {
+        padding: 0 1.5em;
+      }
+      footer {
+        padding: 2em 2em;
+      }
+      footer .footer-top {
+        flex-direction: column;
+        gap: 1.5em;
+      }
+      .subscribe-section {
+        padding: 2em 1.5em;
+        flex-direction: column;
+        gap: 1.5em;
+        max-width: 100%;
+        margin: 0 auto 3em auto;
+      }
+      .subscribe-form {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+      .steps {
+        flex-direction: column;
+        gap: 1.3em;
+      }
+      .step {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-label="O Consultation Logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#007BFF" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="img">
+        <circle cx="12" cy="12" r="10" />
+        <path fill="#fff" d="M17 8.5a.5.5 0 0 0-.5-.5H8a4 4 0 0 0 0 8h7a.5.5 0 0 0 .5-.5v-5z"/>
+      </svg>
+      O.Consultation
+    </div>
+    <nav aria-label="Primary Navigation">
+      <a href="#about-us">About Us</a>
+      <a href="#services">Our Services</a>
+      <a href="#team">The Team</a>
+      <a href="#portfolio">Portfolio</a>
+    </nav>
+    <button class="btn-contact" aria-label="Get in touch with O Consultation">Get in touch</button>
+  </header>
+
+  <section class="hero-section" aria-label="Hero section with best doctors">
+    <div class="hero-text">
+      <small>Meet With</small>
+      <h1>Our Best <span class="blue">Doctors</span> Online</h1>
+      <p>His preference connection extremity on of ye. Partially or continuing in particular principles as. Do believing off disposing or supported intention we.</p>
+      <button class="btn-primary" aria-label="Schedule appointment">Schedule Appointment</button>
+      <button class="btn-secondary" aria-label="Learn more about doctors">Learn More</button>
+    </div>
+    <div class="hero-image" aria-hidden="true">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c36c455e-2626-4a4d-a286-4f2183394225.png" 
+        alt="Smiling female doctor in blue scrubs with stethoscope around her neck giving thumbs up gesture" 
+        onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/43f99815-74b5-440c-96e9-a978cb8d57f9.png';" />
+    </div>
+  </section>
+
+  <section class="stats-section" aria-label="Statistics about patients and consultations">
+    <h2>Our Stats show that we’ve Happy Patients</h2>
+    <p>And excellence partiality estimating terminated say everything.</p>
+    <div class="stats-numbers" role="list">
+      <div class="stat" role="listitem" aria-label="Patients Served: 25,356">
+        <strong>25,356</strong>
+        <span>Patients Served</span>
+      </div>
+      <div class="stat" role="listitem" aria-label="Consultations this week: 6,050">
+        <strong>6,050</strong>
+        <span>Consultations this week</span>
+      </div>
+      <div class="stat" role="listitem" aria-label="Locations: 21">
+        <strong>21</strong>
+        <span>Locations</span>
+      </div>
+      <div class="stat" role="listitem" aria-label="Success Rate: 95%">
+        <strong>95%</strong>
+        <span>Success Rate</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about-us" aria-label="About Us section">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>And residence for met the estimable disposing. Mean in they been so held in. At much do made took held rule. Later person set reason at lessen greatest.</p>
+      <a href="#" aria-label="Read more about About Us">Read More &rarr;</a>
+    </div>
+    <div class="about-image" aria-hidden="true">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ec9b42b3-fd42-4d2c-872a-f7d8bb855c11.png" 
+        alt="Doctor consulting senior patient in modern bright medical clinic room" 
+        onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0a345616-fa67-46ac-8775-a1312a8510d4.png';" />
+    </div>
+  </section>
+
+  <section class="how-it-works" aria-label="How It Works section">
+    <h2>How it Work</h2>
+    <p>We have been providing great doctor guidance service.</p>
+    <div class="steps" role="list">
+      <div class="step" role="listitem" aria-label="Step 1: Create Account">
+        <div class="step-number" aria-hidden="true">01</div>
+        <h3>Create Account</h3>
+        <p>Other person am sec no of estate genius at.</p>
+      </div>
+      <div class="step" role="listitem" aria-label="Step 2: Search Doctor">
+        <div class="step-number" aria-hidden="true">02</div>
+        <h3>Search Doctor</h3>
+        <p>Other person am sec no of estate genius at.</p>
+      </div>
+      <div class="step" role="listitem" aria-label="Step 3: Schedule Appointment">
+        <div class="step-number" aria-hidden="true">03</div>
+        <h3>Schedule Appointment</h3>
+        <p>Later person am sec no of estate genius at.</p>
+      </div>
+      <div class="step" role="listitem" aria-label="Step 4: Start Consultation">
+        <div class="step-number" aria-hidden="true">04</div>
+        <h3>Start Consultation</h3>
+        <p>Other person am sec no of estate genius at.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Best Doctors Carousel -->
+  <section class="carousel-container" aria-label="Carousel of Our Best Doctors">
+    <h2 class="carousel-title">Our Best Doctors</h2>
+    <p class="carousel-subtitle">Beyond genius really enough passed so up.</p>
+    <div class="carousel-inner">
+      <div class="carousel-track" id="doctors-track">
+        <article class="doctor-card" tabindex="0" aria-label="Dr. Andrew, Surgeon, rated 5 stars">
+          <div class="doctor-photo">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f5b761de-afd1-4ca5-a052-c94bc5b6972a.png" 
+              alt="Smiling male doctor wearing white coat and holding a tablet, standing inside a medical facility" 
+              onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c1c785e1-6a8c-4683-8ac7-083bf2d8470f.png';" />
+          </div>
+          <h3 class="doctor-name">Dr. Andrew</h3>
+          <div class="doctor-specialty">Surgeon</div>
+          <div class="doctor-rating" aria-label="Rating 5 stars">★★★★★</div>
+          <p class="doctor-description">And because he so partially extremity terminated say everything.</p>
+          <div class="doctor-actions">
+            <button class="btn-primary-small" aria-label="Schedule appointment with Dr. Andrew">Schedule Appointment</button>
+            <button class="btn-secondary-small" aria-label="View feedback for Dr. Andrew">View Feedback</button>
+          </div>
+        </article>
+        <article class="doctor-card" tabindex="0" aria-label="Dr. Brown, Oncologist, rated 5 stars">
+          <div class="doctor-photo">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/edb62135-db64-47f4-9398-b644e1b573f2.png" 
+              alt="Smiling female doctor in white lab coat standing with arms crossed outdoors hospital background" 
+              onerror="this.onerror=null;this.src='https://placehold.co/320x210?text=Image+Unavailable';" />
+          </div>
+          <h3 class="doctor-name">Dr. Brown</h3>
+          <div class="doctor-specialty">Oncologist</div>
+          <div class="doctor-rating" aria-label="Rating 5 stars">★★★★★</div>
+          <p class="doctor-description">And because he so partially extremity terminated say everything.</p>
+          <div class="doctor-actions">
+            <button class="btn-primary-small" aria-label="Schedule appointment with Dr. Brown">Schedule Appointment</button>
+            <button class="btn-secondary-small" aria-label="View feedback for Dr. Brown">View Feedback</button>
+          </div>
+        </article>
+        <article class="doctor-card" tabindex="0" aria-label="Dr. Shaun, Surgeon, rated 5 stars">
+          <div class="doctor-photo">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ae64398c-f373-4db9-ae9b-bb547c231826.png" 
+              alt="Male doctor wearing white coat with stethoscope around neck outside medical clinic" 
+              onerror="this.onerror=null;this.src='https://placehold.co/320x210?text=Image+Unavailable';" />
+          </div>
+          <h3 class="doctor-name">Dr. Shaun</h3>
+          <div class="doctor-specialty">Surgeon</div>
+          <div class="doctor-rating" aria-label="Rating 5 stars">★★★★★</div>
+          <p class="doctor-description">And because he so partially extremity terminated say everything.</p>
+          <div class="doctor-actions">
+            <button class="btn-primary-small" aria-label="Schedule appointment with Dr. Shaun">Schedule Appointment</button>
+            <button class="btn-secondary-small" aria-label="View feedback for Dr. Shaun">View Feedback</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="carousel-nav" role="tablist" aria-label="Our Best Doctors carousel navigation">
+      <button class="active" aria-label="Go to slide 1" role="tab" aria-selected="true" tabindex="0"></button>
+      <button aria-label="Go to slide 2" role="tab" aria-selected="false" tabindex="-1"></button>
+      <button aria-label="Go to slide 3" role="tab" aria-selected="false" tabindex="-1"></button>
+    </div>
+  </section>
+
+  <!-- What Clients Say Carousel -->
+  <section class="carousel-container" aria-label="Carousel of client testimonials">
+    <h2 class="carousel-title">What Clients say about Us</h2>
+    <div class="carousel-inner">
+      <div class="carousel-track" id="testimonials-track">
+        <article class="testimonial-card" tabindex="0" aria-label="Testimonial by Paul">
+          <p class="testimonial-text">Warmth present garment limited cordial in inquiry. Supported me sweetness behavior shameless excellent so examining.</p>
+          <div aria-label="Rating 5 stars" class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">Paul</div>
+        </article>
+        <article class="testimonial-card" tabindex="0" aria-label="Testimonial by Julien Videl">
+          <p class="testimonial-text">Warmth present garment limited cordial in inquiry. Supported me sweetness behavior shameless excellent so examining.</p>
+          <div aria-label="Rating 5 stars" class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">Julien Videl</div>
+        </article>
+        <article class="testimonial-card" tabindex="0" aria-label="Testimonial by Falsani Videl">
+          <p class="testimonial-text">Warmth present garment limited cordial in inquiry. Supported me sweetness behavior shameless excellent so examining.</p>
+          <div aria-label="Rating 5 stars" class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">Falsani Videl</div>
+        </article>
+      </div>
+    </div>
+    <div class="carousel-nav" role="tablist" aria-label="Testimonials carousel navigation">
+      <button class="active" aria-label="Go to testimonial 1" role="tab" aria-selected="true" tabindex="0"></button>
+      <button aria-label="Go to testimonial 2" role="tab" aria-selected="false" tabindex="-1"></button>
+      <button aria-label="Go to testimonial 3" role="tab" aria-selected="false" tabindex="-1"></button>
+    </div>
+  </section>
+
+  <!-- Subscribe Section -->
+  <section class="subscribe-section" aria-label="Subscribe to get updates">
+    <div class="subscribe-text">
+      <h2>Subscribe to get updated</h2>
+      <p>Warmth present garment limited cordial in inquiry. Supported me sweetness behavior, shameless excellent so examining.</p>
+    </div>
+    <form class="subscribe-form" aria-label="Subscribe form">
+      <input type="email" aria-label="Email address" placeholder="Enter your email" required />
+      <button type="submit" aria-label="Get started with subscription">Get Started</button>
+    </form>
+  </section>
+
+  <footer role="contentinfo" aria-label="Website footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <div class="footer-logo" aria-label="O Consultation Logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#007BFF" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" role="img">
+            <circle cx="12" cy="12" r="10" />
+            <path fill="#fff" d="M17 8.5a.5.5 0 0 0-.5-.5H8a4 4 0 0 0 0 8h7a.5.5 0 0 0 .5-.5v-5z"/>
+          </svg>
+          O.Consultation
+        </div>
+        <p>Automate your entire healthcare hiring, onboarding and compliance with a SaaS recruitment platform.</p>
+        <div class="social-icons" aria-label="Social media links">
+          <a href="#" aria-label="Facebook" title="Facebook" 
+            >Facebook</a>
+          <a href="#" aria-label="Twitter" title="Twitter"
+            >Twitter</a>
+          <a href="#" aria-label="Instagram" title="Instagram"
+            >Instagram</a>
+          <a href="#" aria-label="Linkedin" title="Linkedin"
+            >Linkedin</a>
+        </div>
+      </div>
+      <div class="footer-col" aria-label="Categories">
+        <h4>CATEGORIES</h4>
+        <a href="#">Doctors</a>
+        <a href="#">Surgeons</a>
+        <a href="#">Nursing Staff</a>
+        <a href="#">Medi-cares</a>
+        <a href="#">Billing Info</a>
+        <a href="#">Customer Support</a>
+      </div>
+      <div class="footer-col" aria-label="About">
+        <h4>ABOUT</h4>
+        <a href="#">About Us</a>
+        <a href="#">Partnerships</a>
+        <a href="#">Finance Experts</a>
+        <a href="#">Project Management</a>
+        <a href="#">Product Manager</a>
+        <a href="#">The Team</a>
+      </div>
+      <div class="footer-col" aria-label="Follow Us">
+        <h4>Follow Us</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="copyright" aria-live="polite">Copyright © 2024 all rights reserved O Consultation</div>
+  </footer>
+
+  <script>
+    // jQuery ready
+    $(function() {
+      // Carousel setup function
+      function Carousel(trackSelector, navSelector, cardWidth) {
+        this.$track = $(trackSelector);
+        this.$navButtons = $(navSelector).find('button');
+        this.cardWidth = cardWidth;
+        this.position = 0;
+        this.totalItems = this.$track.children().length;
+        this.visibleItems = Math.floor(this.$track.parent().width() / (this.cardWidth + 24)); // 24px gap approx
+        if (this.visibleItems < 1) this.visibleItems = 1;
+        this.maxPosition = this.totalItems - this.visibleItems;
+        if (this.maxPosition < 0) this.maxPosition = 0;
+
+        // Bind events
+        let self = this;
+        this.$navButtons.each(function(index) {
+          $(this).on('click', function() {
+            self.moveTo(index);
+          });
+          // Accessibility: keyboard nav keys
+          $(this).on('keydown', function(e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              let nextIndex = (index + 1) % self.$navButtons.length;
+              self.$navButtons.eq(nextIndex).focus();
+            }
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              let prevIndex = (index - 1 + self.$navButtons.length) % self.$navButtons.length;
+              self.$navButtons.eq(prevIndex).focus();
+            }
+          });
+        });
+
+        this.updateUI();
+      }
+      Carousel.prototype.moveTo = function(index) {
+        if (index < 0) index = 0;
+        if (index > this.maxPosition) index = this.maxPosition;
+        this.position = index;
+        this.updateUI();
+      };
+      Carousel.prototype.updateUI = function() {
+        // Move track
+        let distance = -(this.position * (this.cardWidth + 24)); // include approx gap
+        if (distance > 0) distance = 0;
+        this.$track.css('transform', 'translateX(' + distance + 'px)');
+
+        // Update nav buttons active state and aria selected
+        this.$navButtons.removeClass('active').attr({
+          'aria-selected': 'false',
+          tabindex: -1
+        });
+        let btnIndex = this.position;
+        // Limit nav active to max actual buttons available
+        if (btnIndex >= this.$navButtons.length) btnIndex = this.$navButtons.length - 1;
+        this.$navButtons.eq(btnIndex).addClass('active').attr({
+          'aria-selected': 'true',
+          tabindex: 0
+        });
+      };
+
+      // Initialize Our Best Doctors carousel
+      let doctorsCarousel = new Carousel("#doctors-track", ".carousel-container:nth-of-type(1) .carousel-nav", 320);
+
+      // Initialize What Clients Say carousel
+      let testimonialsCarousel = new Carousel("#testimonials-track", ".carousel-container:nth-of-type(2) .carousel-nav", 320);
+
+      // Optional: handle form submission for subscribe form
+      $('.subscribe-form').on('submit', function(e) {
+        e.preventDefault();
+        const emailInput = $(this).find('input[type="email"]');
+        const email = emailInput.val().trim();
+        if (email) {
+          alert('Thank you for subscribing with email: ' + email);
+          emailInput.val('');
+        } else {
+          alert('Please enter a valid email address.');
+        }
+      });
+
+      // Responsive resizing for carousels
+      $(window).on('resize', function() {
+        doctorsCarousel.visibleItems = Math.floor(doctorsCarousel.$track.parent().width() / (doctorsCarousel.cardWidth + 24));
+        if (doctorsCarousel.visibleItems < 1) doctorsCarousel.visibleItems = 1;
+        doctorsCarousel.maxPosition = doctorsCarousel.totalItems - doctorsCarousel.visibleItems;
+        if (doctorsCarousel.maxPosition < 0) doctorsCarousel.maxPosition = 0;
+        if (doctorsCarousel.position > doctorsCarousel.maxPosition) doctorsCarousel.position = doctorsCarousel.maxPosition;
+        doctorsCarousel.updateUI();
+
+        testimonialsCarousel.visibleItems = Math.floor(testimonialsCarousel.$track.parent().width() / (testimonialsCarousel.cardWidth + 24));
+        if (testimonialsCarousel.visibleItems < 1) testimonialsCarousel.visibleItems = 1;
+        testimonialsCarousel.maxPosition = testimonialsCarousel.totalItems - testimonialsCarousel.visibleItems;
+        if (testimonialsCarousel.maxPosition < 0) testimonialsCarousel.maxPosition = 0;
+        if (testimonialsCarousel.position > testimonialsCarousel.maxPosition) testimonialsCarousel.position = testimonialsCarousel.maxPosition;
+        testimonialsCarousel.updateUI();
+      }).trigger('resize');
+    });
+  </script>
+</body>
+</html>
